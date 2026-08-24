@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Art Ouest - Galerie d'Art Numérique et Traditionnelle</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 font-sans text-gray-800 flex flex-col min-h-screen">
+
+    <!-- Notification Toast -->
+    <div id="toastContainer" class="fixed bottom-5 right-5 z-50 space-y-2"></div>
+
+    <!-- En-tête Principal -->
+    <header class="bg-white shadow-sm sticky top-0 z-40 border-b border-gray-200">
+        <div class="container mx-auto px-6 py-3 flex flex-col md:flex-row justify-between items-center gap-4">
+            
+            <!-- Logo / Nom -->
+            <div class="flex items-center space-x-3">
+                <span class="text-2xl font-black tracking-wider bg-amber-900 text-white px-3 py-1 rounded">ART OUEST</span>
+                <span class="text-xs font-semibold text-gray-500 uppercase tracking-widest hidden lg:inline">Galerie Digitale</span>
+            </div>
+
+            <!-- Barre de Recherche Centrale -->
+            <div class="w-full md:w-1/3 relative">
+                <input type="text" id="headerSearch" placeholder="Rechercher une œuvre, un artiste..." 
+                    class="w-full pl-4 pr-10 py-2 border border-gray-300 rounded-full text-sm focus:outline-none focus:ring-2 focus:ring-amber-800 bg-gray-50">
+                <span class="absolute right-3 top-2.5 text-gray-400">🔍</span>
+            </div>
+
+            <!-- Liens d'en-tête interactifs -->
+            <div class="flex items-center space-x-6 text-xs font-bold text-gray-700">
+                <button onclick="contacterServiceClient()" class="hover:text-amber-800 transition hidden sm:inline flex items-center gap-1">
+                    <span>💬</span> Service client
+                </button>
+                <a href="#artistes" class="hover:text-amber-800 transition hidden sm:inline">Nos Artistes</a>
+                <button onclick="ouvrirPanier()" class="relative flex items-center space-x-2 bg-gray-900 text-white px-4 py-2 rounded-full hover:bg-amber-900 transition shadow">
+                    <span>🛒 Panier</span>
+                    <span id="cartCount" class="bg-amber-500 text-white w-5 h-5 rounded-full text-xs flex items-center justify-center font-bold">0</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Sous-menu de navigation par catégories -->
+        <div class="bg-black text-white py-2.5 px-6">
+            <div class="container mx-auto flex justify-center space-x-8 text-xs font-bold tracking-wider uppercase overflow-x-auto">
+                <button onclick="filtrerParCategorie('Toutes', this)" class="nav-cat-btn text-amber-400 hover:text-white transition">Nouveautés</button>
+                <button onclick="filtrerParCategorie('Sculpture', this)" class="nav-cat-btn hover:text-amber-400 transition">Sculptures</button>
+                <button onclick="filtrerParCategorie('Artisanat', this)" class="nav-cat-btn hover:text-amber-400 transition">Artisanat / Ndop</button>
+                <button onclick="filtrerParCategorie('Peinture', this)" class="nav-cat-btn hover:text-amber-400 transition">Peintures</button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Grande Bannière Principale -->
+    <section class="relative bg-amber-400 text-gray-900 py-16 px-6 overflow-hidden shadow-inner">
+        <div class="container mx-auto flex flex-col md:flex-row items-center justify-between">
+            <div class="max-w-xl mb-8 md:mb-0">
+                <h1 class="text-3xl md:text-5xl font-black tracking-tight mb-3 uppercase">
+                    L'Art de l'Ouest pour Tous
+                </h1>
+                <p class="text-sm md:text-base font-semibold text-gray-800 mb-6">
+                    + de 50 références authentiques de Bafoussam et Foumban disponibles en ligne.
+                </p>
+                <div class="grid grid-cols-2 gap-3 max-w-md">
+                    <button onclick="filtrerParCategorie('Sculpture')" class="bg-black text-white py-2.5 px-4 rounded text-xs font-black uppercase tracking-wider hover:bg-gray-800 transition shadow">Sculptures</button>
+                    <button onclick="filtrerParCategorie('Artisanat')" class="bg-black text-white py-2.5 px-4 rounded text-xs font-black uppercase tracking-wider hover:bg-gray-800 transition shadow">Artisanat</button>
+                    <button onclick="filtrerParCategorie('Peinture')" class="bg-black text-white py-2.5 px-4 rounded text-xs font-black uppercase tracking-wider hover:bg-gray-800 transition shadow">Peintures</button>
+                    <button onclick="filtrerParCategorie('Toutes')" class="bg-black text-white py-2.5 px-4 rounded text-xs font-black uppercase tracking-wider hover:bg-gray-800 transition shadow">Catalogue complet</button>
+                </div>
+            </div>
+            <div class="w-full md:w-1/3 flex justify-center">
+                <img src="https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&auto=format&fit=crop&q=60" alt="Art vedette" class="rounded-2xl shadow-2xl h-72 object-cover border-4 border-white">
+            </div>
+        </div>
+    </section>
+
+    <!-- Barre des Avantages -->
+    <section class="bg-white border-b py-6 px-6">
+        <div class="container mx-auto grid grid-cols-2 md:grid-cols-4 gap-6 text-center text-xs font-bold text-gray-700">
+            <div class="flex flex-col items-center space-y-1">
+                <span class="text-xl">🎨</span>
+                <span>Œuvres 100% Authentiques</span>
+                <span class="text-[10px] text-gray-400 font-normal">Provenance directe des artisans</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+                <span class="text-xl">💳</span>
+                <span>Paiement Mobile Money</span>
+                <span class="text-[10px] text-gray-400 font-normal">MTN & Orange Money sécurisés</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1">
+                <span class="text-xl">🏛️</span>
+                <span>Héritage Culturel</span>
+                <span class="text-[10px] text-gray-400 font-normal">Bafoussam, Foumban & Ouest</span>
+            </div>
+            <div class="flex flex-col items-center space-y-1 cursor-pointer hover:text-amber-800 transition" onclick="contacterServiceClient()">
+                <span class="text-xl">📞</span>
+                <span>Service client dédié</span>
+                <span class="text-[10px] text-gray-400 font-normal">Cliquez pour nous écrire</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- Catalogue des Œuvres -->
+    <main id="catalogue" class="container mx-auto px-6 py-12 flex-1">
+        <div class="mb-8 border-b pb-4 flex justify-between items-end">
+            <div>
+                <h2 class="text-2xl font-black text-gray-900 uppercase">Catalogue des Œuvres</h2>
+                <p class="text-xs text-gray-500 mt-1">Sélectionnez vos pièces préférées et commandez en un clic</p>
+            </div>
+            <span id="resultCount" class="text-xs font-bold text-amber-900"></span>
+        </div>
+
+        <div id="oeuvres-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+            <!-- Chargé dynamiquement par JavaScript -->
+        </div>
+    </main>
+
+    <!-- Section Artistes -->
+    <section id="artistes" class="bg-gray-200 py-12 px-6">
+        <div class="container mx-auto text-center">
+            <h2 class="text-2xl font-black text-gray-900 mb-2 uppercase">Nos Maîtres Artisans</h2>
+            <p class="text-xs text-gray-600 mb-8">Les créateurs d'exception de la région de l'Ouest Cameroun</p>
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6 max-w-4xl mx-auto">
+                <div class="bg-white p-6 rounded shadow-sm">
+                    <h3 class="font-bold text-sm">Maître Takam Jean</h3>
+                    <p class="text-[11px] text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">Sculpture sur bois</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm">
+                    <h3 class="font-bold text-sm">Atelier Njitack</h3>
+                    <p class="text-[11px] text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">Bronze de Foumban</p>
+                </div>
+                <div class="bg-white p-6 rounded shadow-sm">
+                    <h3 class="font-bold text-sm">Ngassa Marie</h3>
+                    <p class="text-[11px] text-amber-800 bg-amber-50 inline-block px-2 py-0.5 rounded mt-1">Tissage Ndop</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modal Panier & Validation WhatsApp -->
+    <div id="cartModal" class="fixed inset-0 bg-black/60 hidden z-50 flex justify-end">
+        <div class="bg-white w-full max-w-md h-full shadow-2xl flex flex-col p-6 overflow-y-auto">
+            <div class="flex justify-between items-center border-b pb-4 mb-4">
+                <h3 class="text-lg font-black text-gray-900 uppercase">🛒 Votre Panier</h3>
+                <button onclick="fermerPanier()" class="text-gray-500 hover:text-black text-2xl">&times;</button>
+            </div>
+            
+            <div id="cartItems" class="flex-1 space-y-4 overflow-y-auto divide-y">
+                <p class="text-gray-500 text-center py-8 text-sm">Votre panier est vide.</p>
+            </div>
+
+            <!-- Formulaire de commande client -->
+            <div id="checkoutFormSection" class="hidden border-t pt-4 mt-2 space-y-3">
+                <h4 class="font-bold text-gray-800 text-xs uppercase tracking-wider">Informations de livraison</h4>
+                <input type="text" id="clientNom" placeholder="Votre Nom complet" class="w-full px-3 py-2 border rounded text-xs focus:ring-1 focus:ring-amber-900">
+                <input type="text" id="clientTel" placeholder="Votre Numéro WhatsApp (Ex: 690000000)" class="w-full px-3 py-2 border rounded text-xs focus:ring-1 focus:ring-amber-900">
+                
+                <!-- Sélection du mode de paiement -->
+                <label class="text-[11px] font-bold text-gray-600 block mt-2">Mode de paiement :</label>
+                <select id="modePaiement" onchange="changerModePaiement()" class="w-full px-3 py-2 border rounded text-xs bg-white font-semibold">
+                    <option value="MTN / Orange Mobile Money">📱 Mobile Money (MTN / Orange)</option>
+                    <option value="Paiement en espèces au retrait">💵 Paiement en espèces au retrait</option>
+                </select>
+
+                <!-- Bloc d'instructions Mobile Money dynamique avec ton numéro -->
+                <div id="mobileMoneyInfo" class="bg-amber-50 border border-amber-200 p-3 rounded text-[11px] text-amber-900 space-y-1">
+                    <p class="font-bold">Instructions de Paiement Mobile Money :</p>
+                    <p>1. Transférez le montant total sur notre numéro : <strong class="text-black">641 15 99 66</strong> (MTN / Orange).</p>
+                    <p>2. Copiez la référence de la transaction reçue par SMS.</p>
+                    <p>3. Cliquez sur commander pour nous envoyer la confirmation sur WhatsApp avec vos détails.</p>
+                </div>
+            </div>
+
+            <div class="border-t pt-4 mt-4">
+                <div class="flex justify-between items-center mb-4">
+                    <span class="font-bold text-xs text-gray-700 uppercase">Total :</span>
+                    <span id="cartTotal" class="text-lg font-black text-amber-900">0 FCFA</span>
+                </div>
+                <button id="cartActionBtn" onclick="gererActionPanier()" class="w-full bg-amber-900 hover:bg-amber-800 text-white font-black text-xs uppercase tracking-widest py-3 rounded shadow transition">
+                    Passer la commande
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Pied de page -->
+    <footer id="apropos" class="bg-gray-900 text-white py-8 text-center mt-auto text-xs">
+        <div class="container mx-auto px-6">
+            <p class="font-bold text-sm">Art Ouest - Bafoussam, Cameroun</p>
+            <p class="text-gray-400 mt-1">Plateforme digitale de valorisation du patrimoine artistique.</p>
+            <p class="text-gray-500 mt-4">&copy; 2026 Art Ouest. Tous droits réservés.</p>
+        </div>
+    </footer>
+
+    <!-- Script JavaScript -->
+    <script>
+        // ==========================================
+        // ⚠️ REMPLACE PAR TON VRAI NUMÉRO WHATSAPP ICI (Ex: 237690000000)
+        const tonNumeroWhatsApp = "237641159966"; 
+        // ==========================================
+
+        const toutesLesOeuvres = [
+            { id: 1, titre: "Le Roi et ses Notables", categorie: "Sculpture", artiste: "Maître Takam Jean", prix: 85000, description: "Sculpture traditionnelle monumentale sur bois d'iroko.", image: "https://images.unsplash.com/photo-1544816155-12df9643f363?w=500&auto=format&fit=crop&q=60" },
+            { id: 2, titre: "Étoffe Royale Ndop", categorie: "Artisanat", artiste: "Ngassa Marie", prix: 50000, description: "Véritable tissu traditionnel Ndop cousu et teinté à la main.", image: "https://images.unsplash.com/photo-1590736969955-71cc9480175f?w=500&auto=format&fit=crop&q=60" },
+            { id: 3, titre: "Statuette en Bronze", categorie: "Sculpture", artiste: "Atelier Njitack", prix: 120000, description: "Œuvre en bronze issue du savoir-faire de Foumban.", image: "https://images.unsplash.com/photo-1563089145-599997674d42?w=500&auto=format&fit=crop&q=60" },
+            { id: 4, titre: "Masque de Danse Traditionnelle", categorie: "Sculpture", artiste: "Maître Takam Jean", prix: 95000, description: "Masque d'apparat sculpté à la main pour cérémonies.", image: "https://images.unsplash.com/photo-1582555172866-f73bb12a2ab3?w=500&auto=format&fit=crop&q=60" },
+            { id: 5, titre: "Marché B de Bafoussam", categorie: "Peinture", artiste: "Kuate Paul", prix: 110000, description: "Huile sur toile capturant l'effervescence du marché.", image: "https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=500&auto=format&fit=crop&q=60" },
+            { id: 6, titre: "Calebasse Perlée Royale", categorie: "Artisanat", artiste: "Coopérative de l'Ouest", prix: 40000, description: "Calebasse recouverte de milliers de perles multicolores.", image: "https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=500&auto=format&fit=crop&q=60" }
+        ];
+
+        let panier = [];
+        let etapeCheckout = false;
+
+        function afficherOeuvres(oeuvres) {
+            const grid = document.getElementById('oeuvres-grid');
+            document.getElementById('resultCount').textContent = `${oeuvres.length} œuvre(s) trouvée(s)`;
+            grid.innerHTML = '';
+
+            if (oeuvres.length === 0) {
+                grid.innerHTML = `<p class="text-gray-500 col-span-full text-center py-8 text-sm">Aucune œuvre ne correspond à votre recherche.</p>`;
+                return;
+            }
+
+            oeuvres.forEach(oeuvre => {
+                const carte = document.createElement('div');
+                carte.className = 'bg-white rounded-lg shadow-sm border border-gray-200 overflow-hidden hover:shadow-md transition duration-300 flex flex-col justify-between';
+                carte.innerHTML = `
+                    <div>
+                        <div class="h-48 bg-gray-100 overflow-hidden">
+                            <img src="${oeuvre.image}" alt="${oeuvre.titre}" class="w-full h-full object-cover hover:scale-105 transition duration-500">
+                        </div>
+                        <div class="p-5">
+                            <span class="text-[10px] font-bold uppercase tracking-widest text-amber-900 bg-amber-50 px-2 py-0.5 rounded">${oeuvre.categorie}</span>
+                            <h3 class="text-base font-black text-gray-900 mt-2">${oeuvre.titre}</h3>
+                            <p class="text-xs text-gray-600 mt-0.5">Par <span class="font-semibold">${oeuvre.artiste}</span></p>
+                            <p class="text-xs text-gray-500 mt-2 line-clamp-2">${oeuvre.description}</p>
+                        </div>
+                    </div>
+                    <div class="px-5 pb-5 pt-2">
+                        <div class="flex justify-between items-center border-t pt-3 mb-3">
+                            <span class="text-base font-black text-amber-900">${oeuvre.prix.toLocaleString()} FCFA</span>
+                        </div>
+                        <button onclick='ajouterAuPanier(${JSON.stringify(oeuvre)})' class="w-full bg-black hover:bg-amber-900 text-white text-xs font-black uppercase tracking-wider py-2.5 rounded transition shadow">
+                            Ajouter au panier
+                        </button>
+                    </div>
+                `;
+                grid.appendChild(carte);
+            });
+        }
+
+        function montrerToast(message) {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = 'bg-gray-900 text-white text-xs px-4 py-3 rounded shadow-lg font-bold';
+            toast.textContent = "✓ " + message;
+            container.appendChild(toast);
+            setTimeout(() => toast.remove(), 3000);
+        }
+
+        function filtrerParCategorie(cat) {
+            if (cat === 'Toutes') {
+                afficherOeuvres(toutesLesOeuvres);
+            } else {
+                afficherOeuvres(toutesLesOeuvres.filter(o => o.categorie.toLowerCase() === cat.toLowerCase()));
+            }
+        }
+
+        document.getElementById('headerSearch').addEventListener('input', (e) => {
+            const terme = e.target.value.toLowerCase();
+            afficherOeuvres(toutesLesOeuvres.filter(o => 
+                o.titre.toLowerCase().includes(terme) || o.artiste.toLowerCase().includes(terme)
+            ));
+        });
+
+        function ajouterAuPanier(oeuvre) {
+            const trouve = panier.find(item => item.id === oeuvre.id);
+            if (trouve) {
+                trouve.quantite++;
+            } else {
+                panier.push({ ...oeuvre, quantite: 1 });
+            }
+            mettreAJourPanier();
+            montrerToast(`"${oeuvre.titre}" ajouté au panier`);
+            ouvrirPanier();
+        }
+
+        function mettreAJourPanier() {
+            const cartCount = document.getElementById('cartCount');
+            const cartItems = document.getElementById('cartItems');
+            const cartTotal = document.getElementById('cartTotal');
+
+            cartCount.textContent = panier.reduce((sum, item) => sum + item.quantite, 0);
+
+            if (panier.length === 0) {
+                cartItems.innerHTML = `<p class="text-gray-500 text-center py-8 text-sm">Votre panier est vide.</p>`;
+                cartTotal.textContent = "0 FCFA";
+                fermerCheckoutMode();
+                return;
+            }
+
+            cartItems.innerHTML = '';
+            let totalPrix = 0;
+
+            panier.forEach((item, index) => {
+                totalPrix += item.prix * item.quantite;
+                const div = document.createElement('div');
+                div.className = 'py-3 flex justify-between items-center text-xs';
+                div.innerHTML = `
+                    <div>
+                        <h4 class="font-bold text-gray-800">${item.titre}</h4>
+                        <p class="text-gray-500">${item.prix.toLocaleString()} FCFA x ${item.quantite}</p>
+                    </div>
+                    <div class="flex items-center space-x-3">
+                        <span class="font-black text-amber-900">${(item.prix * item.quantite).toLocaleString()} FCFA</span>
+                        <button onclick="supprimerDuPanier(${index})" class="text-red-500 font-bold">✕</button>
+                    </div>
+                `;
+                cartItems.appendChild(div);
+            });
+
+            cartTotal.textContent = totalPrix.toLocaleString() + " FCFA";
+        }
+
+        function supprimerDuPanier(index) {
+            panier.splice(index, 1);
+            mettreAJourPanier();
+        }
+
+        function ouvrirPanier() { document.getElementById('cartModal').classList.remove('hidden'); }
+        function fermerPanier() { document.getElementById('cartModal').classList.add('hidden'); fermerCheckoutMode(); }
+
+        function contacterServiceClient() {
+            let message = `Bonjour Art Ouest, j'ai besoin d'assistance concernant une œuvre ou une commande.`;
+            window.open(`https://wa.me/${tonNumeroWhatsApp}?text=${encodeURIComponent(message)}`, '_blank');
+        }
+
+        function changerModePaiement() {
+            const mode = document.getElementById('modePaiement').value;
+            const mobileMoneyInfo = document.getElementById('mobileMoneyInfo');
+            
+            if (mode.includes('Mobile Money')) {
+                mobileMoneyInfo.classList.remove('hidden');
+            } else {
+                mobileMoneyInfo.classList.add('hidden');
+            }
+        }
+
+        function gererActionPanier() {
+            if (panier.length === 0) return;
+            
+            if (!etapeCheckout) {
+                document.getElementById('checkoutFormSection').classList.remove('hidden');
+                document.getElementById('cartActionBtn').textContent = "Envoyer ma commande sur WhatsApp";
+                etapeCheckout = true;
+            } else {
+                const nom = document.getElementById('clientNom').value.trim();
+                const tel = document.getElementById('clientTel').value.trim();
+                const modePaiement = document.getElementById('modePaiement').value;
+
+                if (!nom || !tel) {
+                    alert("Veuillez renseigner votre nom et votre numéro de téléphone WhatsApp.");
+                    return;
+                }
+
+                let totalPrix = 0;
+                let detailsArticles = "";
+                panier.forEach(item => {
+                    let sousTotal = item.prix * item.quantite;
+                    totalPrix += sousTotal;
+                    detailsArticles += `- ${item.titre} (x${item.quantite}) : ${sousTotal.toLocaleString()} FCFA\n`;
+                });
+
+                let message = `*Nouvelle Commande - Art Ouest* 🎨\n\n`;
+                message += `👤 *Client :* ${nom}\n`;
+                message += `📞 *Téléphone :* ${tel}\n`;
+                message += `💳 *Paiement :* ${modePaiement}\n\n`;
+                message += `🛒 *Articles :*\n${detailsArticles}\n`;
+                message += `💰 *Total :* ${totalPrix.toLocaleString()} FCFA\n\n`;
+                message += `_(Numéro marchand utilisé : 641159966)_`;
+
+                window.open(`https://wa.me/${tonNumeroWhatsApp}?text=${encodeURIComponent(message)}`, '_blank');
+
+                panier = [];
+                mettreAJourPanier();
+                fermerPanier();
+            }
+        }
+
+        function fermerCheckoutMode() {
+            etapeCheckout = false;
+            document.getElementById('checkoutFormSection').classList.add('hidden');
+            document.getElementById('cartActionBtn').textContent = "Passer la commande";
+        }
+
+        // Lancement initial
+        afficherOeuvres(toutesLesOeuvres);
+    </script>
+</body>
+</html>
